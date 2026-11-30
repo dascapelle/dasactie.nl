@@ -262,6 +262,7 @@ const NL = {
   "faq.a10.pre": "App ons gerust via de knoppen op deze pagina, of mail naar",
   "faq.a10.link": "de stichting",
   "faq.a10.post": ". We antwoorden meestal binnen een dag.",
+  "faq.a10.site": "Je kunt ook terecht op de website van de moskee:",
 
   // --- Privacy (aparte pagina) ---
   "privacy.docTitle": "Privacy · Druppels van Sakīnah",
@@ -556,6 +557,7 @@ const AR = {
   "faq.a10.pre": "راسِلنا على واتساب عبر الأزرار في هذه الصفحة، أو بالبريد إلى",
   "faq.a10.link": "المؤسسة",
   "faq.a10.post": ". نردّ عادةً خلال يوم.",
+  "faq.a10.site": "ويمكنك أيضًا زيارة موقع المسجد:",
 
   // --- Privacy (aparte pagina) ---
   "privacy.docTitle": "الخصوصية · قطرات السكينة",

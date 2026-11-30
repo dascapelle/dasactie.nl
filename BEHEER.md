@@ -109,8 +109,7 @@ Bovenin `data/campagne.js` staan `iban`, `kvk`, `whatsappNummer`,
 de site (ook de kopieerknop, de footer en de vooringevulde
 WhatsApp-berichten) gebruiken meteen de nieuwe gegevens.
 
-> ⚠️ Er staat nog één **placeholder** in: het WhatsApp-nummer
-> (`31600000000`). Vervang dat vóór de lancering — en zoek in het
+> Het WhatsApp-nummer is ingevuld (30 november 2026). Zoek in het
 > project op `TODO` om niets te missen (o.a. de echte betaal-QR).
 
 ### Online doneren via iDEAL aanzetten

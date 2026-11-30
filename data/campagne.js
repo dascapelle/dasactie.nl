@@ -71,9 +71,8 @@ export const campagne = {
 
   /* --- CONTACT -------------------------------------------- */
 
-  // TODO: vervang door het echte campagne-WhatsAppnummer
-  // (internationaal formaat, zonder + of spaties: 31612345678).
-  whatsappNummer: "31600000000",
+  // Het campagne-WhatsAppnummer (internationaal formaat, zonder + of spaties).
+  whatsappNummer: "31614862540",
 
   // Het e-mailadres van de stichting (bevestigd). Hierheen gaan o.a. de
   // vertrouwelijke duʿā'-verzoeken en de grotere-gift-aanvragen.

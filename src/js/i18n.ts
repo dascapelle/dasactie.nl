@@ -36,7 +36,7 @@ const NL = {
   "hero.descriptor": "Onze moskee in Capelle aan den IJssel",
   "hero.titel": "Samen vullen we<br />het huis van rust",
   "hero.lead":
-    'Wij, vaders, moeders, kinderen en grootouders van Dār as-Sakīnah in Capelle aan den IJssel, kopen ons eigen gebedshuis. Niet alleen met grote gevers, maar juist ook met honderden kleine druppels. <strong>Jij doet al mee vanaf €&nbsp;10.</strong>',
+    'Wij, vaders, moeders, kinderen en grootouders van Dār as-Sakīnah in Capelle aan den IJssel, kopen ons eigen gebedshuis. Niet alleen met grote gevers, maar juist ook met honderden kleine druppels. <strong>Jij doet al mee vanaf €\u00a010.</strong>',
   "teller.van": "van",
   "teller.aftellen": "De koopovereenkomst is getekend.",
   "teller.live": "Live stand ·",
@@ -49,7 +49,7 @@ const NL = {
   // --- Zo werkt een druppel ---
   "uitleg.kicker": "In het kort",
   "uitleg.titel": "Zo werkt een druppel",
-  "uitleg.stap1": "<strong>Eén druppel is €&nbsp;1.000.</strong> Jij doet al mee vanaf €&nbsp;10.",
+  "uitleg.stap1": "<strong>Eén druppel is €\u00a01.000.</strong> Jij doet al mee vanaf €\u00a010.",
   "uitleg.stap2": "<strong>400 druppels</strong> vullen samen de koepel.",
   "uitleg.stap3": "<strong>Is de koepel vol, dan is het huis van ons.</strong> Voorgoed.",
   "uitleg.gloss":
@@ -60,7 +60,7 @@ const NL = {
   "koepel.kicker": "De stand van het water",
   "koepel.titel": "Druppel voor druppel<br />vult de koepel zich",
   "koepel.intro":
-    "Elke €&nbsp;1.000 is één druppel. Elke €&nbsp;25.000 vormt samen een golf. Zestien golven, en het huis is voorgoed van ons allemaal.",
+    "Elke €\u00a01.000 is één druppel. Elke €\u00a025.000 vormt samen een golf. Zestien golven, en het huis is voorgoed van ons allemaal.",
   "koepel.captionPre": "Het water staat op",
   "koepel.landing":
     "En als de koepel vol is? Dan is dit geen campagne meer, maar gewoon ons adres: het vrijdaggebed dat elke week groeit en steeds meer mensen trekt, de koranschool waar kinderen hun eerste soera's leren, de halaqa van de zusters, de jongeren met hun toernooien, allemaal onder een dak dat voorgoed van ons allemaal is.",
@@ -70,7 +70,7 @@ const NL = {
   "doneren.titel": "Doneer jouw druppel",
   "doneren.intro":
     "Kies een bedrag en je gaat direct naar de beveiligde betaalpagina: iDEAL, creditcard of Apple Pay. Eén tik.",
-  "doneren.chip1000": "€&nbsp;1.000 · een hele druppel",
+  "doneren.chip1000": "€\u00a01.000 · een hele druppel",
   "doneren.anderLabel": "Of een ander bedrag",
   "doneren.anderPlaceholder": "bijv. 75",
   "doneren.anderKnop": "Doneer",
@@ -136,7 +136,7 @@ const NL = {
   "waarom.beat3.titel": "Transparantie staat voorop",
   "waarom.beat3.nr": "3",
   "waarom.beat3.tekst":
-    "We halen €&nbsp;400.000 op. Dat dekt de volledige aankoop van het mannengedeelte, niet meer en niet minder. Elke euro gaat naar die aankoop: niets naar salarissen, niets naar lopende kosten.",
+    "We halen €\u00a0400.000 op. Dat dekt de volledige aankoop van het mannengedeelte, niet meer en niet minder. Elke euro gaat naar die aankoop: niets naar salarissen, niets naar lopende kosten.",
   "waarom.beat3.alt": "De vernieuwde gebedszaal met blauw tapijt in warm licht",
   "waarom.opbouw.koopsom": "Koopsom Borndiep 2B",
   "waarom.opbouw.overdracht": "Overdrachtsbelasting",
@@ -150,12 +150,12 @@ const NL = {
   "hoe.stap1.titel": "Vorm je team",
   "hoe.stap1.tekst": "Vrienden, familie, je straat, je werk: vanaf twee mensen ben je een team van Waterdragers.",
   "hoe.stap2.titel": "Kies jullie doel",
-  "hoe.stap2.tekst": "Druppel (€&nbsp;2.500), Stroom (€&nbsp;5.000), Golf (€&nbsp;10.000) of Bron (€&nbsp;25.000). Kies wat past. Bijstellen mag altijd.",
+  "hoe.stap2.tekst": "Druppel (€\u00a02.500), Stroom (€\u00a05.000), Golf (€\u00a010.000) of Bron (€\u00a025.000). Kies wat past. Bijstellen mag altijd.",
   "hoe.stap3.titel": "Doneer met je teamnaam",
   "hoe.stap3.tekst": "Wie meedoet, kan de teamnaam bij de overschrijving zetten. Zo komen jullie druppels samen op deze pagina. Het mag, het hoeft niet.",
   "hoe.stap4.titel": "Doneer, volg en vier",
   "hoe.stap4.tekst": "Zie jullie balk stijgen, vier elke mijlpaal in de groepsapp en zie jullie druppels samen de koepel vullen.",
-  "hoe.geenTeam": "<strong>Geen team?</strong> Doneer gewoon jouw druppel. Meedoen kan al vanaf €&nbsp;10.",
+  "hoe.geenTeam": "<strong>Geen team?</strong> Doneer gewoon jouw druppel. Meedoen kan al vanaf €\u00a010.",
   "hoe.geenTeamKnop": "Doneer direct",
 
   // --- Waterdragers / teams ---
@@ -243,7 +243,7 @@ const NL = {
   "faq.q1": "Waar is het geld precies voor?",
   "faq.a1": "Uitsluitend voor de aankoop van het mannengedeelte van het pand aan de Borndiep 2B in Capelle aan den IJssel: de koopsom plus de bijbehorende overdrachtskosten. Er gaat niets naar salarissen of lopende kosten.",
   "faq.q2": "Hoe is de € 400.000 opgebouwd?",
-  "faq.a2": "Koopsom €&nbsp;358.422, overdrachtsbelasting circa €&nbsp;37.276 en notaris- en kadasterkosten circa €&nbsp;4.302. Samen €&nbsp;400.000. Na afloop publiceren we een volledige financiële verantwoording.",
+  "faq.a2": "Koopsom €\u00a0358.422, overdrachtsbelasting circa €\u00a037.276 en notaris- en kadasterkosten circa €\u00a04.302. Samen €\u00a0400.000. Na afloop publiceren we een volledige financiële verantwoording.",
   "faq.q3": "Waarom nu doneren en niet later?",
   "faq.a3": 'Omdat het aftellen al loopt: de koopovereenkomst is op 21 mei 2026 getekend en bij de overdracht moet de volledige koopsom klaarstaan. <span data-overdracht-zin>De definitieve overdrachtsdatum lees je hier als eerste</span>. Hoe eerder jouw druppel binnen is, hoe rustiger de gemeenschap naar die dag toe leeft, zonder eindsprint.',
   "faq.q4": "Zijn donaties anoniem?",
@@ -251,7 +251,7 @@ const NL = {
   "faq.q5": "Kan ik zonder team doneren?",
   "faq.a5": "Zeker, de meeste druppels komen van losse gevers. Maak gewoon over met de omschrijving „Druppel\". Een team is leuk, geen voorwaarde.",
   "faq.q6": "Kan ik gespreid doneren?",
-  "faq.a6": "Ja. Je kunt zelf een periodieke overschrijving instellen in je bankapp, bijvoorbeeld €&nbsp;25 per maand. Zet er „Druppel\" bij, dan telt elke termijn gewoon mee.",
+  "faq.a6": "Ja. Je kunt zelf een periodieke overschrijving instellen in je bankapp, bijvoorbeeld €\u00a025 per maand. Zet er „Druppel\" bij, dan telt elke termijn gewoon mee.",
   "faq.q7": "Wat gebeurt er als het doel later of eerder wordt gehaald?",
   "faq.a7": "Elke euro is en blijft geoormerkt voor de aankoop van het mannengedeelte. Gaat het sneller dan gepland: prachtig, dan ronden we eerder af. Duurt het langer: dan blijft je bijdrage veilig staan voor precies dit doel. Na afloop leggen we openbaar verantwoording af.",
   "faq.q8": "Hoe lang loopt de campagne?",
@@ -331,7 +331,7 @@ const AR = {
   "hero.descriptor": "مسجدنا في كابيله آن دن آيسل",
   "hero.titel": "معًا نملأ<br />بيت السكينة",
   "hero.lead":
-    'نحن، آباءُ وأمهاتُ وأبناءُ وأجدادُ «دار السكينة» في كابيله آن دن آيسل، نشتري بيت عبادتنا الخاص. ليس بالمتبرعين الكبار وحدهم، بل قبل كل شيء بمئات القطرات الصغيرة. <strong>تُشارك بدءًا من €&nbsp;10.</strong>',
+    'نحن، آباءُ وأمهاتُ وأبناءُ وأجدادُ «دار السكينة» في كابيله آن دن آيسل، نشتري بيت عبادتنا الخاص. ليس بالمتبرعين الكبار وحدهم، بل قبل كل شيء بمئات القطرات الصغيرة. <strong>تُشارك بدءًا من €\u00a010.</strong>',
   "teller.van": "من",
   "teller.aftellen": "لقد وُقِّع عقد الشراء.",
   "teller.live": "الحصيلة مباشرةً ·",
@@ -344,7 +344,7 @@ const AR = {
   // --- Zo werkt een druppel ---
   "uitleg.kicker": "باختصار",
   "uitleg.titel": "هكذا تعمل القطرة",
-  "uitleg.stap1": "<strong>القطرة الواحدة هي €&nbsp;1.000.</strong> وتُشارك بدءًا من €&nbsp;10.",
+  "uitleg.stap1": "<strong>القطرة الواحدة هي €\u00a01.000.</strong> وتُشارك بدءًا من €\u00a010.",
   "uitleg.stap2": "<strong>٤٠٠ قطرة</strong> تملأ القبة معًا.",
   "uitleg.stap3": "<strong>وحين تمتلئ القبة، يصبح البيت لنا.</strong> إلى الأبد.",
   "uitleg.gloss":
@@ -355,7 +355,7 @@ const AR = {
   "koepel.kicker": "منسوب الماء",
   "koepel.titel": "قطرةً بعد قطرة<br />تمتلئ القبة",
   "koepel.intro":
-    "كل €&nbsp;1.000 قطرةٌ واحدة. وكل €&nbsp;25.000 تُشكّل معًا موجة. ستّ عشرة موجة، ويصبح البيت لنا جميعًا إلى الأبد.",
+    "كل €\u00a01.000 قطرةٌ واحدة. وكل €\u00a025.000 تُشكّل معًا موجة. ستّ عشرة موجة، ويصبح البيت لنا جميعًا إلى الأبد.",
   "koepel.captionPre": "بلغ منسوب الماء",
   "koepel.landing":
     "وحين تمتلئ القبة؟ لن تكون حملةً بعد ذلك، بل ببساطة عنواننا: صلاة الجمعة التي تكبر كل أسبوع وتجذب المزيد من الناس، ومدرسة القرآن حيث يتعلّم الأطفال أوّل سُوَرهم، وحلقة الأخوات، والشباب ببطولاتهم، جميعهم تحت سقفٍ صار لنا جميعًا إلى الأبد.",
@@ -365,7 +365,7 @@ const AR = {
   "doneren.titel": "تبرّع بقطرتك",
   "doneren.intro":
     "اختر مبلغًا وتنتقل مباشرةً إلى صفحة الدفع الآمنة: iDEAL أو بطاقة ائتمان أو Apple Pay. بنقرة واحدة.",
-  "doneren.chip1000": "€&nbsp;1.000 · قطرةٌ كاملة",
+  "doneren.chip1000": "€\u00a01.000 · قطرةٌ كاملة",
   "doneren.anderLabel": "أو مبلغ آخر",
   "doneren.anderPlaceholder": "مثلًا 75",
   "doneren.anderKnop": "تبرّع",
@@ -394,7 +394,7 @@ const AR = {
   "doneren.foutMelding":
     "تعذّر التبرّع عبر الإنترنت في هذه اللحظة. يمكنك أيضًا تحويل قطرتك عبر الـ IBAN أدناه — شكرًا لك سلفًا.",
   "doneren.bezig": "يجري تحويلك إلى صفحة الدفع الآمنة…",
-  "doneren.bedragFout": "أدخِل مبلغًا لا يقلّ عن €&nbsp;1.",
+  "doneren.bedragFout": "أدخِل مبلغًا لا يقلّ عن €\u00a01.",
 
   // --- Footer ---
   "footer.claim": "كل قطرةٍ تُحتسب.<br />معًا نملأ بيت السكينة.",
@@ -431,7 +431,7 @@ const AR = {
   "waarom.beat3.titel": "الشفافية أوّلًا",
   "waarom.beat3.nr": "٣",
   "waarom.beat3.tekst":
-    "نجمع €&nbsp;400.000. يغطّي هذا المبلغ كامل الشراء، لا أكثر ولا أقل. كل يورو يذهب إلى العقار: لا شيء للرواتب، ولا شيء للمصاريف الجارية.",
+    "نجمع €\u00a0400.000. يغطّي هذا المبلغ كامل الشراء، لا أكثر ولا أقل. كل يورو يذهب إلى العقار: لا شيء للرواتب، ولا شيء للمصاريف الجارية.",
   "waarom.beat3.alt": "قاعة الصلاة المجدَّدة بسجّادها الأزرق في ضوءٍ دافئ",
   "waarom.opbouw.koopsom": "ثمن شراء Borndiep 2B",
   "waarom.opbouw.overdracht": "ضريبة نقل الملكية",
@@ -445,12 +445,12 @@ const AR = {
   "hoe.stap1.titel": "كوِّن فريقك",
   "hoe.stap1.tekst": "أصدقاء، أهل، سكّان شارعك، زملاء عملك: من شخصَين فصاعدًا تصيرون فريقًا من «حاملي الماء».",
   "hoe.stap2.titel": "اختاروا هدفكم",
-  "hoe.stap2.tekst": "قطرة (€&nbsp;2.500)، أو جدول (€&nbsp;5.000)، أو موجة (€&nbsp;10.000)، أو نبع (€&nbsp;25.000). اختاروا ما يناسبكم. والتعديل جائزٌ دائمًا.",
+  "hoe.stap2.tekst": "قطرة (€\u00a02.500)، أو جدول (€\u00a05.000)، أو موجة (€\u00a010.000)، أو نبع (€\u00a025.000). اختاروا ما يناسبكم. والتعديل جائزٌ دائمًا.",
   "hoe.stap3.titel": "تبرّعوا باسم فريقكم",
   "hoe.stap3.tekst": "من يشارك يمكنه أن يذكر اسم الفريق عند التحويل، فتجتمع قطراتكم معًا على هذه الصفحة. جائزٌ، وغير إلزامي.",
   "hoe.stap4.titel": "تبرّعوا، وتابِعوا، واحتفلوا",
   "hoe.stap4.tekst": "شاهدوا شريطكم يرتفع، واحتفلوا بكل مرحلةٍ في مجموعة الدردشة، وشاهدوا قطراتكم تملأ القبة معًا.",
-  "hoe.geenTeam": "<strong>لا فريق لديك؟</strong> تبرّع بقطرتك ببساطة. المشاركة تبدأ من €&nbsp;10.",
+  "hoe.geenTeam": "<strong>لا فريق لديك؟</strong> تبرّع بقطرتك ببساطة. المشاركة تبدأ من €\u00a010.",
   "hoe.geenTeamKnop": "تبرّع مباشرةً",
 
   // --- Waterdragers / teams ---
@@ -537,8 +537,8 @@ const AR = {
   "faq.titel": "إجاباتٌ صادقة",
   "faq.q1": "فيمَ يُصرف المال بالضبط؟",
   "faq.a1": "حصريًّا في شراء العقار الواقع في Borndiep 2B بكابيله آن دن آيسل: ثمن الشراء إضافةً إلى رسوم نقل الملكية المرتبطة به. لا يذهب شيءٌ إلى رواتب أو مصاريف جارية.",
-  "faq.q2": "كيف يتكوّن مبلغ الـ €&nbsp;400.000؟",
-  "faq.a2": "ثمن الشراء €&nbsp;358.422، وضريبة نقل الملكية نحو €&nbsp;37.276، ورسوم الموثّق والسجلّ العقاري نحو €&nbsp;4.302. المجموع €&nbsp;400.000. وبعد انتهاء الحملة ننشر كشفًا ماليًّا كاملًا.",
+  "faq.q2": "كيف يتكوّن مبلغ الـ €\u00a0400.000؟",
+  "faq.a2": "ثمن الشراء €\u00a0358.422، وضريبة نقل الملكية نحو €\u00a037.276، ورسوم الموثّق والسجلّ العقاري نحو €\u00a04.302. المجموع €\u00a0400.000. وبعد انتهاء الحملة ننشر كشفًا ماليًّا كاملًا.",
   "faq.q3": "لماذا التبرّع الآن لا لاحقًا؟",
   "faq.a3": 'لأنّ العدّ التنازلي قد بدأ فعلًا: وُقِّع عقد الشراء في ٢١ مايو ٢٠٢٦، وعند نقل الملكية يجب أن يكون كامل الثمن جاهزًا. <span data-overdracht-zin>وموعد نقل الملكية النهائي تقرؤه هنا أوّلًا</span>. وكلّما وصلت قطرتك أبكر، عاشت الجماعة أيّامها نحو ذلك اليوم أكثر طمأنينة، دون سباقٍ في اللحظات الأخيرة.',
   "faq.q4": "هل التبرّعات مجهولة؟",
@@ -546,7 +546,7 @@ const AR = {
   "faq.q5": "هل أستطيع التبرّع دون فريق؟",
   "faq.a5": "بالتأكيد، فأكثر القطرات من متبرّعين أفراد. حوِّل ببساطة مع ذكر «Druppel» في البيان. الفريق أمرٌ ممتع، لا شرط.",
   "faq.q6": "هل أستطيع التبرّع على أقساط؟",
-  "faq.a6": "نعم. يمكنك ضبط تحويلٍ دوريّ بنفسك في تطبيق مصرفك، مثلًا €&nbsp;25 شهريًّا. اكتب معه «Druppel»، فيُحتسب كل قسطٍ ضمن الحصيلة.",
+  "faq.a6": "نعم. يمكنك ضبط تحويلٍ دوريّ بنفسك في تطبيق مصرفك، مثلًا €\u00a025 شهريًّا. اكتب معه «Druppel»، فيُحتسب كل قسطٍ ضمن الحصيلة.",
   "faq.q7": "ماذا يحدث إن تحقّق الهدف متأخّرًا أو مبكّرًا؟",
   "faq.a7": "كل يورو مخصَّصٌ ويبقى مخصَّصًا لشراء العقار. إن سار الأمر أسرع من المتوقّع: فذلك رائع، ونُنجز مبكّرًا. وإن طال: تبقى مساهمتك محفوظةً لهذا الهدف بعينه. وبعد الانتهاء نُقدّم كشفًا علنيًّا.",
   "faq.q8": "كم تستمرّ الحملة؟",

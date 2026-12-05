@@ -4,6 +4,15 @@
 import type { VercelApiHandler } from "@vercel/node";
 import Stripe from "stripe";
 
+// Begin van vandaag in Nederland, als Unix-tijd in seconden (Stripe's `created`).
+function beginVandaagNl(): number {
+  const nu: Date = new Date();
+  const nl: Date = new Date(nu.toLocaleString("en-US", { timeZone: "Europe/Amsterdam" }));
+  const verschil: number = nl.getTime() - nu.getTime(); // tijdzone-verschuiving
+  nl.setHours(0, 0, 0, 0);
+  return Math.floor((nl.getTime() - verschil) / 1000);
+}
+
 const handler: VercelApiHandler = async (_req, res) => {
   const key: string | undefined = process.env.STRIPE_SECRET_KEY;
   if (!key) {
@@ -16,6 +25,8 @@ const handler: VercelApiHandler = async (_req, res) => {
   try {
     let totalCents: number = 0;
     let count: number = 0;
+    let todayCount: number = 0; // giften van vandaag (Nederlandse tijd)
+    const vandaagVanaf: number = beginVandaagNl();
     const teams: Record<string, number> = {};
 
     // Autopaginerend: telt ALLE geslaagde EUR-betalingen op.
@@ -29,12 +40,13 @@ const handler: VercelApiHandler = async (_req, res) => {
       const amt: number = pi.amount_received || pi.amount || 0;
       totalCents += amt;
       count += 1;
+      if (pi.created >= vandaagVanaf) todayCount += 1;
       const team: string = meta.team || "";
       if (team) teams[team] = (teams[team] || 0) + amt;
     }
 
     res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=300");
-    res.status(200).json({ ok: true, totalCents, count, teams });
+    res.status(200).json({ ok: true, totalCents, count, todayCount, teams });
   } catch {
     res.status(502).json({ ok: false });
   }

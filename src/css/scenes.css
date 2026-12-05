@@ -94,3 +94,130 @@ section[id],
   background: var(--c-teal-btn);
   color: #fff;
 }
+
+/* ============================================================
+   HERO-KOEPEL (het logo als afteller) + AFTELBALK + DAG/NACHT
+   <html data-tijd="dag|nacht"> komt uit public/dagdeel.js:
+   licht tussen zonsopkomst en zonsondergang in Capelle, daarna donker.
+   ============================================================ */
+
+/* --- Tekst in het huis --- */
+.hk-getal {
+  font-size: 70px;
+  font-weight: 700;
+  letter-spacing: -2.5px;
+  fill: var(--c-navy);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.hk-getal.is-lang { font-size: 50px; letter-spacing: -1.5px; }
+.hk-boven,
+.hk-onder {
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.hk-boven { font-size: 8px; letter-spacing: 2.6px; fill: var(--c-ink-soft); }
+.hk-onder { font-size: 10.5px; letter-spacing: 2.6px; fill: var(--c-teal); }
+.hk-druppel { fill: var(--c-amber); }
+.hk-nacht,
+.hk-kring { display: none; }
+.hk-kring { fill: none; stroke: var(--c-mint-soft); stroke-width: 0.5; opacity: 0.16; }
+.hk-kring-2 { opacity: 0.08; }
+
+/* --- Aftelbalk: dun, vast bovenaan, de hele site door --- */
+html.heeft-balk { --balk-h: 2.25rem; }
+.aftelbalk {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 51;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding-inline: 1rem;
+  background: var(--c-navy-deep);
+  color: var(--c-ivoor-licht);
+  font-size: var(--t-xs);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.aftelbalk[hidden] { display: none; }
+.aftelbalk strong { font-weight: 700; color: #fff; }
+.aftelbalk-punt { opacity: 0.45; margin-inline: 0.15em; }
+.aftelbalk .druppel-icoon { width: 9px; height: 12px; fill: var(--c-amber); flex: none; }
+.aftelbalk-pijl { width: 15px; height: 10px; color: var(--c-amber); flex: none; transition: translate var(--duur-snel) ease; }
+[dir="rtl"] .aftelbalk-pijl { scale: -1 1; }
+@media (hover: hover) {
+  .aftelbalk:hover .aftelbalk-pijl { translate: 3px 0; }
+  [dir="rtl"] .aftelbalk:hover .aftelbalk-pijl { translate: -3px 0; }
+}
+@media (min-width: 760px) {
+  .aftelbalk { font-size: var(--t-sm); }
+}
+
+/* --- Golfrand onder de hero: alleen 's avonds nodig (navy naar papier) --- */
+.hero > .golf-divider { display: none; }
+
+/* ===================== NACHT ===================== */
+html[data-tijd="nacht"] .hero-bg {
+  background: radial-gradient(ellipse 75% 80% at 50% 42%, #2a3a6b 0%, var(--c-navy) 55%, var(--c-navy-deep) 100%);
+}
+html[data-tijd="nacht"] .hero-bg-foto,
+html[data-tijd="nacht"] .hero-bg::after { display: none; }
+html[data-tijd="nacht"] .hero > .golf-divider { display: block; }
+
+html[data-tijd="nacht"] .aftelbalk { background: var(--c-amber); color: var(--c-navy); }
+html[data-tijd="nacht"] .aftelbalk strong { color: var(--c-navy); }
+html[data-tijd="nacht"] .aftelbalk .druppel-icoon { fill: var(--c-navy); }
+html[data-tijd="nacht"] .aftelbalk-pijl { color: var(--c-navy); }
+
+/* Header boven de donkere hero (zodra je scrolt krijgt hij weer zijn lichte rug) */
+html[data-tijd="nacht"] .site-header:not(.is-gescrold) .brand,
+html[data-tijd="nacht"] .site-header:not(.is-gescrold) .site-nav a,
+html[data-tijd="nacht"] .site-header:not(.is-gescrold) .taal-knop { color: var(--c-ivoor-licht); }
+html[data-tijd="nacht"] .site-header:not(.is-gescrold) .taal-knop { border-color: rgba(240, 239, 239, 0.3); }
+html[data-tijd="nacht"] .site-header:not(.is-gescrold) .lg-dome,
+html[data-tijd="nacht"] .site-header:not(.is-gescrold) .lg-star,
+html[data-tijd="nacht"] .site-header:not(.is-gescrold) .lg-wave-dark { fill: #e9f5f3; }
+@media (hover: hover) {
+  html[data-tijd="nacht"] .site-header:not(.is-gescrold) .site-nav a:hover,
+  html[data-tijd="nacht"] .site-header:not(.is-gescrold) .taal-knop:hover { color: var(--c-mint-soft); }
+}
+
+html[data-tijd="nacht"] .hero-kicker { color: var(--c-mint-soft); }
+html[data-tijd="nacht"] .hero-kicker-eind { color: var(--c-amber); }
+html[data-tijd="nacht"] .hero-kicker-eind::before { color: var(--c-mint-soft); }
+html[data-tijd="nacht"] .hero-descriptor { color: var(--c-ivoor-licht); }
+html[data-tijd="nacht"] .hero-descriptor svg { color: var(--c-mint-soft); }
+html[data-tijd="nacht"] .hero-title { color: #fff; }
+html[data-tijd="nacht"] .hero-stat { border-top-color: rgba(240, 239, 239, 0.16); }
+html[data-tijd="nacht"] .hero-stat-getal { color: #fff; }
+html[data-tijd="nacht"] .hero-stat.is-vandaag .hero-stat-getal { color: var(--c-amber); }
+html[data-tijd="nacht"] .hero-stat-label { color: var(--c-ivoor-licht); }
+html[data-tijd="nacht"] .hero-stat-sub,
+html[data-tijd="nacht"] .hero-bewijs,
+html[data-tijd="nacht"] .hero-lead { color: var(--c-ivoor-zacht); }
+html[data-tijd="nacht"] .hero-lead strong { color: var(--c-ivoor-licht); }
+html[data-tijd="nacht"] .hero-bewijs .teller-euro { color: #fff; }
+html[data-tijd="nacht"] .hero-live { color: var(--c-mint-soft); }
+html[data-tijd="nacht"] .hero-stat-label,
+html[data-tijd="nacht"] .hero-stat-sub,
+html[data-tijd="nacht"] .hero-bewijs,
+html[data-tijd="nacht"] .hero-lead { text-shadow: none; }
+html[data-tijd="nacht"] .hero .scroll-hint { color: var(--c-mint-soft); }
+html[data-tijd="nacht"] .hero .btn-doneer { box-shadow: 0 14px 34px -12px rgba(245, 156, 0, 0.6); }
+@media (min-width: 900px) {
+  html[data-tijd="nacht"] .hero-stat::before { opacity: 0.6; }
+}
+
+/* De koepel wordt 's avonds een venster op het pand */
+html[data-tijd="nacht"] .hero-koepel { filter: none; }
+html[data-tijd="nacht"] .hero-koepel .vorm-teal { fill: #e9f5f3; }
+html[data-tijd="nacht"] .hk-dag { display: none; }
+html[data-tijd="nacht"] .hk-nacht,
+html[data-tijd="nacht"] .hk-kring { display: inline; }
+html[data-tijd="nacht"] .hk-getal { fill: #fff; }
+html[data-tijd="nacht"] .hk-boven { fill: #e9f5f3; }
+html[data-tijd="nacht"] .hk-onder { fill: var(--c-mint-soft); }

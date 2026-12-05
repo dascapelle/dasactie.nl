@@ -69,7 +69,7 @@ echt het internet op hoeft.
 
 - `playwright.config.ts` zet `contextOptions.reducedMotion: "reduce"`. De site respecteert
   `prefers-reduced-motion` door reveal-/koepel-/hero-animaties meteen naar hun eindstand te
-  zetten (zie `src/js/motion.ts`, `koepel.ts`, `hero-anim.ts`) — dat maakt asserts op de
+  zetten (zie `src/js/motion.ts`, `koepel.ts`, `hero-koepel.ts`) — dat maakt asserts op de
   eindstand voorspelbaar i.p.v. afhankelijk van animatietiming.
 - Voor tijdgebaseerd gedrag (bv. de 25s-poll-interval van het kioskscherm) gebruiken tests
   Playwright's `page.clock` om tijd te simuleren, in plaats van er echt op te wachten — zie

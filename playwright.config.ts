@@ -14,7 +14,7 @@ export default defineConfig({
     trace: "on-first-retry",
     // De site respecteert prefers-reduced-motion door reveal-/koepel-/hero-
     // animaties meteen naar hun eindstand te zetten (zie src/js/motion.ts,
-    // koepel.ts, hero-anim.ts). Dat maakt asserts op de eindstand
+    // koepel.ts, hero-koepel.ts). Dat maakt asserts op de eindstand
     // deterministisch i.p.v. afhankelijk van animatietiming.
     contextOptions: {
       reducedMotion: "reduce",

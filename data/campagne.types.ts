@@ -30,6 +30,7 @@ export interface Social {
   instagram: string;
   tiktok: string;
   facebook: string;
+  youtube: string;
 }
 
 export interface Campagne {

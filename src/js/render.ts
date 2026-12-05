@@ -251,6 +251,7 @@ function renderContactLinks(): void {
   setSocial("[data-social-instagram]", campagne.social.instagram);
   setSocial("[data-social-tiktok]", campagne.social.tiktok);
   setSocial("[data-social-facebook]", campagne.social.facebook);
+  setSocial("[data-social-youtube]", campagne.social.youtube);
 }
 
 /* --- Logo's (header, footer) --- */

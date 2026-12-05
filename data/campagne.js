@@ -117,6 +117,11 @@ export const campagne = {
   // ✏️ TWEETALIG: naam_ar en beschrijving_ar zijn de Arabische teksten die in de
   //    AR-modus getoond worden. Laat je ze leeg (""), dan valt de site terug op
   //    het Nederlands. (Arabisch = Modern Standaard-Arabisch; imam/moedertaal-check.)
+  // ✏️ Het aantal waterdragers: de mensen in de WhatsApp-groep
+  // "400k - waterdragers", zonder het nummer van de stichting zelf.
+  // Op de site staat dan "14 waterdragers doen al mee". 0 = regel verborgen.
+  waterdragers: 14,
+
   teams: [
     // ✏️ Zet hier de echte teams (zie BEHEER.md, stap 2).
     // De voorbeeldteams hieronder staan uit sinds 5 december 2026: op de site

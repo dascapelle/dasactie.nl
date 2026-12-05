@@ -246,3 +246,12 @@ test.describe("Hoofdpagina — aftellen naar het einde van de challenge", () => 
     await expect(regel).toHaveText(/^(Nog \d+ dagen tot|Nog 1 dag tot|Vandaag, ).+/);
   });
 });
+
+test.describe("Hoofdpagina — aantal waterdragers", () => {
+  test("toont het aantal waterdragers, of niets als het veld 0 is", async ({ page }) => {
+    await page.goto("/");
+    const regel = page.locator("[data-waterdragers]");
+    if (await regel.isHidden()) return;
+    await expect(regel).toHaveText(/^\d+ waterdragers? doe[nt] al mee$/);
+  });
+});

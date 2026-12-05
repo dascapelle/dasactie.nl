@@ -799,6 +799,14 @@
 }
 .team-cijfers strong { color: var(--c-navy); font-size: var(--t-sm); }
 
+.waterdragers-teller {
+  margin: 0 auto var(--sp-lg);
+  text-align: center;
+  font-size: var(--t-lead);
+  font-weight: 700;
+  color: var(--c-navy);
+  font-variant-numeric: tabular-nums;
+}
 .team-start {
   margin-top: clamp(2.5rem, 6vw, 4rem);
   background: var(--c-navy);

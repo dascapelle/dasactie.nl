@@ -193,7 +193,9 @@ export function plaatsGolfDividers(): void {
   const NAVY: string = "#1f2c54";
   const NAVY_DIEP: string = "#17203d";
   const ZONLICHT: string = "#fbf4e6"; // moet gelijk zijn aan --c-zonlicht (sectie-voorwie)
+  const PAPIER: string = "#f2f1ee"; // moet gelijk zijn aan --c-paper (sectie-uitleg)
   const plekken: Array<[string, string]> = [
+    [".hero", PAPIER], // alleen zichtbaar in het nachtthema (scenes.css)
     [".sectie-koepel", ZONLICHT],
     [".sectie-teams", NAVY],
     [".sectie-betekenis", ZONLICHT],

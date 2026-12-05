@@ -62,19 +62,25 @@ test.describe("Hoofdpagina — structuur en metadata", () => {
     await expect(page.locator("#hero-titel")).toBeVisible();
     await expect(page.locator(".hero-lead")).toContainText("Dār as-Sakīnah");
 
-    const doneerCta = page.locator(".hero-cta a", { hasText: "Doneer jouw druppel" });
-    await expect(doneerCta).toHaveAttribute("href", "#doneren");
-    const waterdragerCta = page.locator(".hero-cta a", { hasText: "Word Waterdrager" });
-    await expect(waterdragerCta).toHaveAttribute("href", "#waterdragers");
+    // Eén duidelijke knop in de hero.
+    const heroKnoppen = page.locator(".hero-cta a");
+    await expect(heroKnoppen).toHaveCount(1);
+    await expect(heroKnoppen).toHaveText("Geef vandaag je druppel");
+    await expect(heroKnoppen).toHaveAttribute("href", "#doneren");
 
-    // Teller: moet een geldig eurobedrag tonen (formaat "€ 12.345"), en het
-    // getoonde percentage moet overeenkomen met wat de site zelf berekent
-    // (opgehaald / doel), zonder dat de test het exacte bedrag hoeft te kennen.
+    // De koepel is de afteller: er staat een getal in het huis.
+    await expect(page.locator("[data-hero-koepel] [data-hk-getal]")).toHaveText(/^\d+$/);
+
+    // Teller: moet een geldig eurobedrag tonen (formaat "€ 12.345"), zonder
+    // dat de test het exacte bedrag hoeft te kennen.
     const tellerTekst = await page.locator(".teller-euro[data-countup]").innerText();
     expect(tellerTekst).toMatch(/^€\s*[\d.]+$/);
 
-    const pctTekst = await page.locator(".teller-pct[data-pct]").innerText();
-    expect(pctTekst).toMatch(/^\d+([,.]\d+)?%$/);
+    // Zolang de challenge loopt, telt de vaste balk bovenaan mee af.
+    const balk = page.locator("[data-aftelbalk]");
+    if (await balk.isVisible()) {
+      await expect(balk).toContainText(/Nog \d+ dagen|Nog 1 dag|laatste dag/);
+    }
   });
 });
 
@@ -119,7 +125,7 @@ test.describe("Hoofdpagina — taalwissel (NL ↔ AR)", () => {
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.locator("html")).toHaveClass(/is-ar/);
     // Vertaalde hero-kicker: Nederlandse tekst mag niet meer zichtbaar zijn.
-    await expect(page.locator(".hero-kicker")).toHaveText("قطرات السكينة");
+    await expect(page.locator(".hero-kicker [data-i18n]")).toHaveText("قطرات السكينة");
   });
 
   test("schakelt terug naar het Nederlands en onthoudt niets van de vorige sessie fout", async ({ page }) => {
@@ -132,7 +138,7 @@ test.describe("Hoofdpagina — taalwissel (NL ↔ AR)", () => {
     await page.locator("[data-taal-knop]").click();
     await expect(page.locator("html")).toHaveAttribute("lang", "nl");
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
-    await expect(page.locator(".hero-kicker")).toHaveText("Druppels van Sakīnah");
+    await expect(page.locator(".hero-kicker [data-i18n]")).toHaveText("Druppels van Sakīnah");
   });
 });
 
@@ -244,6 +250,24 @@ test.describe("Hoofdpagina — aftellen naar het einde van de challenge", () => 
     // 1 januari.
     if (await regel.isHidden()) return;
     await expect(regel).toHaveText(/^(Nog \d+ dagen tot|Nog 1 dag tot|Vandaag, ).+/);
+  });
+});
+
+test.describe("Hoofdpagina — dag- en nachtthema van de hero", () => {
+  for (const tijd of ["dag", "nacht"] as const) {
+    test(`?tijd=${tijd} zet het ${tijd}thema en houdt de titel leesbaar`, async ({ page }) => {
+      await page.goto(`/?tijd=${tijd}`);
+      await expect(page.locator("html")).toHaveAttribute("data-tijd", tijd);
+      await expect(page.locator("#hero-titel")).toBeVisible();
+      // Overdag donkere titel op licht, 's avonds witte titel op donker.
+      const kleur = await page.locator("#hero-titel").evaluate((el) => getComputedStyle(el).color);
+      expect(kleur).toBe(tijd === "nacht" ? "rgb(255, 255, 255)" : "rgb(31, 44, 84)");
+    });
+  }
+
+  test("zonder keuze kiest de pagina zelf dag of nacht", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-tijd", /^(dag|nacht)$/);
   });
 });
 

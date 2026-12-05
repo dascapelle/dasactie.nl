@@ -5,7 +5,7 @@ import "../css/sections.css";
 import "../css/scenes.css";
 
 import { renderAlles } from "./render.js";
-import { startHeroAnimatie } from "./hero-anim.js";
+import { bouwHeroKoepel } from "./hero-koepel.js";
 import { bouwKoepel } from "./koepel.js";
 import {
   startReveals,
@@ -81,8 +81,8 @@ function init(): void {
     taalKnop.addEventListener("click", () => zetTaal(taal() === "ar" ? "nl" : "ar"));
   }
 
-  // Hero meteen tonen (geen data nodig)
-  startHeroAnimatie();
+  // Hero meteen tonen: de koepel wordt hier gebouwd, renderAlles() vult het getal
+  bouwHeroKoepel();
   startHeader();
   document
     .querySelectorAll(".hero [data-reveal]")

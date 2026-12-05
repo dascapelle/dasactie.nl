@@ -234,3 +234,15 @@ test.describe("Hoofdpagina — IBAN kopiëren", () => {
     expect(klembordInhoud).toBe(ibanOpPagina);
   });
 });
+
+test.describe("Hoofdpagina — aftellen naar het einde van de challenge", () => {
+  test("de regel bij de teller toont het aantal dagen, of is verborgen als de datum voorbij is", async ({ page }) => {
+    await page.goto("/");
+    const regel = page.locator("[data-challenge]");
+    // Na de einddatum (of met een leeg veld) hoort de regel weg te zijn;
+    // daarvóór moet er een leesbare zin staan. Zo breekt de test niet op
+    // 1 januari.
+    if (await regel.isHidden()) return;
+    await expect(regel).toHaveText(/^(Nog \d+ dagen tot|Nog 1 dag tot|Vandaag, ).+/);
+  });
+});

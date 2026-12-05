@@ -233,6 +233,12 @@
   font-weight: 600;
   color: var(--c-amber-diep);
 }
+.teller-challenge {
+  font-size: var(--t-body);
+  font-weight: 700;
+  color: var(--c-navy);
+  font-variant-numeric: tabular-nums;
+}
 .teller-stand {
   font-size: var(--t-xs);
   color: var(--c-ink-soft);
@@ -242,6 +248,7 @@
    zodat ze scherp leesbaar blijven zonder het waterdetail te dempen. */
 .teller-doel,
 .teller-druppels,
+.teller-challenge,
 .teller-aftellen,
 .teller-stand {
   text-shadow: 0 1px 2px rgba(242, 241, 238, 0.95), 0 0 12px rgba(242, 241, 238, 0.85);

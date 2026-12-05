@@ -44,6 +44,7 @@ const VINKJE =
 export function renderAlles(): void {
   renderTeller();
   renderOverdracht();
+  renderChallenge();
   renderGolvenLijst();
   renderTeams();
   renderActies();
@@ -113,6 +114,35 @@ export function renderOverdracht(): void {
     : dagen < 14 ? tf("js.nogDagen", { n: dagen })
     : tf("js.nogWeken", { n: Math.round(dagen / 7) });
   qsa("[data-overdracht-zin]").forEach((el) => (el.textContent = zin));
+}
+
+/* --- Aftellen naar het einde van de challenge (campagne.challengeEinde) ---
+   Eigen regel bij de teller, los van de overdracht. Leeg veld, typfout of
+   verstreken datum: de regel blijft verborgen. --- */
+export function renderChallenge(): void {
+  const el: HTMLElement | null = qs("[data-challenge]");
+  if (!el) return;
+  const datum: Date | null = parseNlDatum(campagne.challengeEinde);
+  if (!datum) {
+    el.hidden = true;
+    return;
+  }
+  const vandaag: Date = new Date();
+  vandaag.setHours(0, 0, 0, 0);
+  const dagen: number = Math.ceil((datum.getTime() - vandaag.getTime()) / 86400000);
+  if (dagen < 0) {
+    el.hidden = true;
+    return;
+  }
+  const datumTekst: string = datum.toLocaleDateString(taal() === "ar" ? "ar" : "nl-NL", {
+    day: "numeric",
+    month: "long",
+  });
+  el.textContent =
+    dagen === 0 ? tf("js.challengeVandaag", { datum: datumTekst })
+    : dagen === 1 ? tf("js.challengeNog1Dag", { datum: datumTekst })
+    : tf("js.challengeNogDagen", { n: dagen, datum: datumTekst });
+  el.hidden = false;
 }
 
 /* --- De 16 golf-mijlpalen --- */

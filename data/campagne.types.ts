@@ -38,6 +38,7 @@ export interface Campagne {
   opgehaaldCents: number;
   laatsteUpdate: string;
   overdrachtsdatum: string;
+  challengeEinde: string;
   iban: string;
   tnv: string;
   kvk: string;

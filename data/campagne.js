@@ -93,7 +93,7 @@ export const campagne = {
     facebook: "https://www.facebook.com/profile.php?id=61587113072523",
     // ✏️ Plak hier de link van het YouTube-kanaal (bijv. "https://www.youtube.com/@...").
     // Zolang dit leeg is, staat er geen YouTube-icoon op de site.
-    youtube: "",
+    youtube: "https://www.youtube.com/@dascapelle",
   },
 
   /* --- WATERDRAGERS (TEAMS) -------------------------------

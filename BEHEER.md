@@ -39,6 +39,19 @@ samen.
 > Het veld `opgehaaldCents` hoef je niet meer aan te raken; de site berekent de
 > totale stand zelf (Stripe-donaties + buitenStripeCents).
 
+### Het aantal waterdragers bijwerken
+
+In `data/campagne.js` staat:
+
+```js
+waterdragers: 14,
+```
+
+Tel de leden van de WhatsApp-groep "400k - waterdragers", zonder het
+nummer van de stichting zelf. Op de site staat dan **"14 waterdragers doen
+al mee"**, boven in het blok Waterdragers. Zet je `0`, dan verdwijnt de
+regel.
+
 ### Aftellen naar het einde van de challenge
 
 In `data/campagne.js` staat:

@@ -47,6 +47,7 @@ export function renderAlles(): void {
   renderChallenge();
   renderGolvenLijst();
   renderTeams();
+  renderWaterdragers();
   renderActies();
   renderContactLinks();
   renderLogos();
@@ -185,6 +186,20 @@ const niveauNaam = (doelCents: number): string => {
   for (const [cents, sleutel] of NIVEAUS) if (doelCents <= cents) return t(sleutel);
   return t("niveau.bron");
 };
+
+/* --- Aantal waterdragers (campagne.waterdragers) ---
+   0 of leeg: de regel blijft verborgen. --- */
+export function renderWaterdragers(): void {
+  const el: HTMLElement | null = qs("[data-waterdragers]");
+  if (!el) return;
+  const n: number = Math.floor(Number(campagne.waterdragers) || 0);
+  if (n < 1) {
+    el.hidden = true;
+    return;
+  }
+  el.textContent = n === 1 ? t("js.waterdragers1") : tf("js.waterdragersAantal", { n });
+  el.hidden = false;
+}
 
 export function renderTeams(): void {
   const lijst: HTMLElement | null = qs("[data-teams-lijst]");

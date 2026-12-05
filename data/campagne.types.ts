@@ -50,6 +50,7 @@ export interface Campagne {
   siteUrl: string;
   whatsappCommunity: string;
   social: Social;
+  waterdragers: number;
   teams: Team[];
   acties: Actie[];
 }

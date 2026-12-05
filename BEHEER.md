@@ -39,6 +39,21 @@ samen.
 > Het veld `opgehaaldCents` hoef je niet meer aan te raken; de site berekent de
 > totale stand zelf (Stripe-donaties + buitenStripeCents).
 
+### Aftellen naar het einde van de challenge
+
+In `data/campagne.js` staat:
+
+```js
+challengeEinde: "31 december 2026",
+```
+
+Daardoor staat bij de teller **"Nog X dagen tot 31 december"**, en op de
+laatste dag "Vandaag, 31 december, is de laatste dag". Dit staat los van
+de overdrachtsdatum: de teksten over de overdracht blijven gewoon staan.
+
+Zet je het veld op `""`, of is de datum voorbij, dan verdwijnt de regel
+vanzelf.
+
 ### De overdrachtsdatum invullen (zodra die definitief is)
 
 In `data/campagne.js` staat:

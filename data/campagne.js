@@ -45,6 +45,12 @@ export const campagne = {
   // Typfout of datum voorbij? De site toont dan gewoon weer de gewone tekst.
   overdrachtsdatum: "",
 
+  // ✏️ Het einde van de challenge. Zolang die dag nog niet voorbij is, staat bij
+  // de teller "Nog X dagen tot 31 december" (de laatste dag: "Vandaag is de
+  // laatste dag"). Schrijf de datum voluit, net als hierboven.
+  // Leeg ("") of datum voorbij? Dan verdwijnt die regel vanzelf.
+  challengeEinde: "31 december 2026",
+
   /* --- BETAALGEGEVENS ------------------------------------ */
 
   iban: "NL77 RABO 0170 9862 92",

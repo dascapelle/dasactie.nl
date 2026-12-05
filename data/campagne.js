@@ -97,6 +97,9 @@ export const campagne = {
     instagram: "https://instagram.com/hettrefpunt.darassakinah",
     tiktok: "https://www.tiktok.com/@trefpunt.dar.assa",
     facebook: "https://www.facebook.com/profile.php?id=61587113072523",
+    // ✏️ Plak hier de link van het YouTube-kanaal (bijv. "https://www.youtube.com/@...").
+    // Zolang dit leeg is, staat er geen YouTube-icoon op de site.
+    youtube: "https://www.youtube.com/@dascapelle",
   },
 
   /* --- WATERDRAGERS (TEAMS) -------------------------------

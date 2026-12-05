@@ -88,9 +88,14 @@ test.describe("Hoofdpagina — datagedreven onderdelen renderen", () => {
     await expect(koepel.locator("line.mijlpaal")).toHaveCount(16);
   });
 
-  test("de waterdragers-lijst rendert minstens één team uit data/campagne.js", async ({ page }) => {
+  test("de waterdragers-lijst rendert de teams uit data/campagne.js", async ({ page }) => {
     await page.goto("/");
     const teams = page.locator("[data-teams-lijst] > li");
+    // Nog geen echte teams? Dan moet in elk geval "Start jouw team" er staan.
+    if ((await teams.count()) === 0) {
+      await expect(page.locator(".team-start [data-wa-team]")).toBeVisible();
+      return;
+    }
     await expect(teams.first()).toBeVisible();
     // Elk teamblok toont een naam en een voortgangsbalk met een geldig
     // aria-valuenow tussen 0 en 100 — regressie-guard tegen een kapotte

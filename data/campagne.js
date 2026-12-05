@@ -71,8 +71,9 @@ export const campagne = {
 
   /* --- CONTACT -------------------------------------------- */
 
-  // Het campagne-WhatsAppnummer (internationaal formaat, zonder + of spaties).
-  whatsappNummer: "31614862540",
+  // Het zakelijke WhatsApp-nummer van de stichting (internationaal formaat,
+  // zonder + of spaties). Nooit een privénummer: dit bestand is openbaar.
+  whatsappNummer: "31617289922",
 
   // Het e-mailadres van de stichting (bevestigd). Hierheen gaan o.a. de
   // vertrouwelijke duʿā'-verzoeken en de grotere-gift-aanvragen.
@@ -111,6 +112,11 @@ export const campagne = {
   //    AR-modus getoond worden. Laat je ze leeg (""), dan valt de site terug op
   //    het Nederlands. (Arabisch = Modern Standaard-Arabisch; imam/moedertaal-check.)
   teams: [
+    // ✏️ Zet hier de echte teams (zie BEHEER.md, stap 2).
+    // De voorbeeldteams hieronder staan uit sinds 5 december 2026: op de site
+    // stonden 8 verzonnen teams met € 0, en dat voelt als "niemand doet mee".
+    // Ze blijven als voorbeeld staan; haal het commentaar weg om er een te gebruiken.
+    /*
     {
       naam: "Ondernemers van de Terp",
       naam_ar: "أصحاب المتاجر في دي تِرب",
@@ -183,6 +189,7 @@ export const campagne = {
       beschrijving_ar: "تأسّس للتوّ في مجموعة الدردشة. جاهزٌ للقطرات الأولى. شارِكهم!",
       whatsappLink: "",
     },
+    */
   ],
 
   /* --- ACTIES VAN TEAMS ------------------------------------

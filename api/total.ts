@@ -26,6 +26,8 @@ const handler: VercelApiHandler = async (_req, res) => {
     let totalCents: number = 0;
     let count: number = 0;
     let todayCount: number = 0; // giften van vandaag (Nederlandse tijd)
+    let weekCents: number = 0; // bedrag van de afgelopen 7 dagen
+    const weekVanaf: number = Math.floor(Date.now() / 1000) - 7 * 24 * 60 * 60;
     const vandaagVanaf: number = beginVandaagNl();
     const teams: Record<string, number> = {};
 
@@ -41,12 +43,13 @@ const handler: VercelApiHandler = async (_req, res) => {
       totalCents += amt;
       count += 1;
       if (pi.created >= vandaagVanaf) todayCount += 1;
+      if (pi.created >= weekVanaf) weekCents += amt;
       const team: string = meta.team || "";
       if (team) teams[team] = (teams[team] || 0) + amt;
     }
 
     res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=300");
-    res.status(200).json({ ok: true, totalCents, count, todayCount, teams });
+    res.status(200).json({ ok: true, totalCents, count, todayCount, weekCents, teams });
   } catch {
     res.status(502).json({ ok: false });
   }

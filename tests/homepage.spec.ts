@@ -11,13 +11,14 @@ import { sluitCookiebanner } from "./helpers.js";
 
 const HOOFDSECTIES = [
   "zo-werkt",
-  "koepel",
-  "doneren",
   "waarom",
+  "voorwie",
+  "doneren",
+  "grote-gift",
+  "koepel",
   "hoe",
   "waterdragers",
   "betekenis",
-  "voorwie",
   "deel",
   "acties",
   "sponsors",
@@ -85,13 +86,26 @@ test.describe("Hoofdpagina — structuur en metadata", () => {
 });
 
 test.describe("Hoofdpagina — datagedreven onderdelen renderen", () => {
-  test("de koepel-visual bouwt een SVG met de 16 golfmijlpalen", async ({ page }) => {
+  test("de stand toont de 25 druppels van de huidige golf en de 16 golven", async ({ page }) => {
     await page.goto("/");
-    const koepel = page.locator("[data-koepel]");
-    await expect(koepel.locator("svg")).toBeVisible();
-    // bouwKoepel() tekent exact TOTAAL_GOLVEN (16) mijlpaal-lijnen — een
-    // afwijkend aantal duidt op een kapotte render-loop in koepel.ts.
-    await expect(koepel.locator("line.mijlpaal")).toHaveCount(16);
+    // renderStand() tekent precies 25 druppels (één golf) en 16 golfjes.
+    await expect(page.locator("[data-stand-druppels] > li")).toHaveCount(25);
+    await expect(page.locator("[data-stand-golven] > li")).toHaveCount(16);
+    await expect(page.locator("[data-stand-titel]")).toHaveText(/golf \d+|De koepel is vol/);
+    await expect(page.locator("[data-stand-zin]")).not.toBeEmpty();
+  });
+
+  test("het blok voor grotere giften noemt qarḍ ḥasan en opent een één-op-één-gesprek", async ({ page }) => {
+    await page.goto("/");
+    const blok = page.locator("section#grote-gift");
+    await expect(blok).toContainText("Qarḍ ḥasan");
+    await expect(blok.locator("[data-wa-groot]")).toHaveAttribute("href", /^(https:\/\/wa\.me\/\d+\?text=|mailto:)/);
+    await expect(blok.locator("[data-mail-groot]")).toHaveAttribute("href", /^mailto:/);
+  });
+
+  test("toont nergens de letterlijke tekst &nbsp;", async ({ page }) => {
+    await page.goto("/");
+    expect(await page.locator("body").innerText()).not.toContain("&nbsp;");
   });
 
   test("de waterdragers-lijst rendert de teams uit data/campagne.js", async ({ page }) => {

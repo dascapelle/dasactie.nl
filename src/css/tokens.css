@@ -85,7 +85,7 @@
   --sp-2xl: 3rem;
   --sp-3xl: 4rem;
   --sp-4xl: 6rem;
-  --pad-sectie: clamp(4.5rem, 11vw, 8.25rem);
+  --pad-sectie: clamp(3.25rem, 7vw, 5.5rem);
 
   /* --- Vorm & schaduw --- */
   --radius-sm: 10px;

@@ -4,6 +4,7 @@ import {
   TOTAAL_DRUPPELS,
   TOTAAL_GOLVEN,
   GOLF_CENTS,
+  DRUPPEL_CENTS,
   druppelsGevallen,
   golvenBehaald,
   percentage,
@@ -48,6 +49,7 @@ export function renderAlles(): void {
   renderChallenge();
   renderGiften();
   renderGolvenLijst();
+  renderStand();
   renderTeams();
   renderWaterdragers();
   renderActies();
@@ -224,6 +226,69 @@ export function renderGiften(): void {
   blok.hidden = false;
 }
 
+/* --- De stand: op weg naar de volgende golf ---
+   Niet het (lage) percentage van het geheel, maar de druppels van de golf
+   waar we nu aan werken: elke € 1.000 kleurt zichtbaar een druppel. --- */
+const DRUPPEL_SVG: string =
+  '<svg viewBox="0 0 10 14"><path d="M5 .6C6.9 3 8.6 5.4 8.6 8.1A3.6 3.6 0 0 1 5 11.7 3.6 3.6 0 0 1 1.4 8.1C1.4 5.4 3.1 3 5 .6Z"/></svg>';
+const DRUPPELS_PER_GOLF: number = GOLF_CENTS / DRUPPEL_CENTS; // 25
+let _weekCents: number | null = null;
+
+export function zetWeekBedrag(cents: number | null): void {
+  _weekCents = cents;
+  renderStand();
+}
+
+export function renderStand(): void {
+  const druppelsLijst: HTMLElement | null = qs("[data-stand-druppels]");
+  if (!druppelsLijst) return;
+  const opgehaald: number = Math.max(0, campagne.opgehaaldCents);
+  const golven: number = golvenBehaald();
+  const vol: boolean = golven >= TOTAAL_GOLVEN;
+  const huidige: number = vol ? TOTAAL_GOLVEN : golven + 1;
+  const inGolf: number = vol ? GOLF_CENTS : opgehaald - golven * GOLF_CENTS;
+  const heel: number = Math.floor(inGolf / DRUPPEL_CENTS);
+  const deel: number = (inGolf % DRUPPEL_CENTS) / DRUPPEL_CENTS;
+
+  const titel: HTMLElement | null = qs("[data-stand-titel]");
+  if (titel) titel.textContent = vol ? t("js.standVol") : tf("js.standTitel", { n: huidige });
+
+  druppelsLijst.innerHTML = Array.from({ length: DRUPPELS_PER_GOLF }, (_, i: number): string => {
+    const status: string = i < heel ? "is-vol" : i === heel && deel > 0 ? "is-deels" : "";
+    const vulling: string = i === heel && deel > 0 ? ` style="--vul: ${Math.round(deel * 100)}%"` : "";
+    return `<li class="stand-druppel ${status}"${vulling}>${DRUPPEL_SVG}<span>${DRUPPEL_SVG}</span></li>`;
+  }).join("");
+
+  const zin: HTMLElement | null = qs("[data-stand-zin]");
+  if (zin) {
+    zin.textContent = vol
+      ? t("js.standVol")
+      : heel === 0
+        ? tf("js.standZin0", { n: huidige })
+        : heel === 1
+          ? tf("js.standZin1", { n: huidige })
+          : tf("js.standZin", { d: heel, n: huidige });
+  }
+
+  const golvenLijst: HTMLElement | null = qs("[data-stand-golven]");
+  if (golvenLijst) {
+    golvenLijst.innerHTML = Array.from({ length: TOTAAL_GOLVEN }, (_, i: number): string => {
+      const status: string = i < golven ? "is-vol" : i === golven ? "is-bezig" : "";
+      const vulling: string =
+        i === golven && !vol ? ` style="--vul: ${Math.round((inGolf / GOLF_CENTS) * 100)}%"` : "";
+      return `<li class="stand-golfje ${status}"${vulling}><span></span></li>`;
+    }).join("");
+  }
+
+  const week: HTMLElement | null = qs("[data-stand-week]");
+  if (week) {
+    // Alleen tonen als het iets voorstelt: minstens één hele druppel deze week.
+    const toon: boolean = _weekCents !== null && _weekCents >= DRUPPEL_CENTS;
+    week.hidden = !toon;
+    if (toon && _weekCents !== null) week.textContent = tf("js.standWeek", { bedrag: euro(_weekCents) });
+  }
+}
+
 /* --- De 16 golf-mijlpalen --- */
 function renderGolvenLijst(): void {
   const lijst: HTMLElement | null = qs("[data-golven-lijst]");
@@ -255,9 +320,9 @@ function renderGolvenLijst(): void {
 
 /* --- Waterdragers-teams --- */
 const NIVEAUS: Array<[number, string]> = [
-  [250000, "niveau.druppel"],
+  [250000, "niveau.beek"],
   [500000, "niveau.stroom"],
-  [1000000, "niveau.golf"],
+  [1000000, "niveau.rivier"],
   [2500000, "niveau.bron"],
 ];
 const niveauNaam = (doelCents: number): string => {
@@ -356,7 +421,15 @@ function renderContactLinks(): void {
 
   // Vertrouwelijk / discreet → per e-mail, NIET via de openbare community.
   set("[data-wa-dua]", mail("Duʿā'-verzoek (vertrouwelijk)"));
-  set("[data-mail-groot]", mail("Grotere bijdrage — Druppels van Sakīnah"));
+  set("[data-mail-groot]", mail("Grotere gift of qarḍ ḥasan — Druppels van Sakīnah"));
+  // Grotere gift / qarḍ ḥasan: één-op-één met de stichting, niet in de community.
+  const nummer: string = (campagne.whatsappNummer || "").replace(/D/g, "");
+  set(
+    "[data-wa-groot]",
+    nummer
+      ? `https://wa.me/${nummer}?text=${encodeURIComponent(t("groot.appTekst"))}`
+      : mail("Grotere gift of qarḍ ḥasan — Druppels van Sakīnah"),
+  );
 
   // Delen: geen nummer — opent de kies-een-chat-lijst van WhatsApp zelf
   const deelTekst: string = tf("js.deelTekst", { url: campagne.siteUrl });

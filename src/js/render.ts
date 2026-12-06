@@ -12,6 +12,7 @@ import type { Team, Actie } from "../../data/campagne.types.js";
 import { euro, pctTekst } from "./utils.js";
 import { t, tf, taal } from "./i18n.js";
 import { plaatsLogo } from "./logo-paths.js";
+import { zetHeroKoepel } from "./hero-koepel.js";
 
 const qs = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document): T | null =>
   root.querySelector<T>(sel);
@@ -45,6 +46,7 @@ export function renderAlles(): void {
   renderTeller();
   renderOverdracht();
   renderChallenge();
+  renderGiften();
   renderGolvenLijst();
   renderTeams();
   renderWaterdragers();
@@ -118,32 +120,108 @@ export function renderOverdracht(): void {
 }
 
 /* --- Aftellen naar het einde van de challenge (campagne.challengeEinde) ---
-   Eigen regel bij de teller, los van de overdracht. Leeg veld, typfout of
-   verstreken datum: de regel blijft verborgen. --- */
+   Stuurt vier plekken aan: het getal in de hero-koepel, de regel in de
+   kicker, de vaste aftelbalk bovenaan en een zin voor schermlezers.
+   Leeg veld, typfout of verstreken datum: de balk en de kicker-regel
+   verdwijnen en de koepel toont het aantal druppels dat nog te gaan is. --- */
 export function renderChallenge(): void {
-  const el: HTMLElement | null = qs("[data-challenge]");
-  if (!el) return;
+  const zin: HTMLElement | null = qs("[data-challenge]");
+  const kicker: HTMLElement | null = qs("[data-challenge-kicker]");
+  const balk: HTMLElement | null = qs("[data-aftelbalk]");
+  const balkDagen: HTMLElement | null = qs("[data-aftelbalk-dagen]");
+  const statTegaan: HTMLElement | null = qs("[data-stat-tegaan]");
+  const tegaan: number = TOTAAL_DRUPPELS - druppelsGevallen();
+
   const datum: Date | null = parseNlDatum(campagne.challengeEinde);
-  if (!datum) {
-    el.hidden = true;
-    return;
-  }
   const vandaag: Date = new Date();
   vandaag.setHours(0, 0, 0, 0);
-  const dagen: number = Math.ceil((datum.getTime() - vandaag.getTime()) / 86400000);
-  if (dagen < 0) {
-    el.hidden = true;
+  const dagen: number = datum ? Math.ceil((datum.getTime() - vandaag.getTime()) / 86400000) : -1;
+  const loopt: boolean = datum !== null && dagen >= 0;
+
+  document.documentElement.classList.toggle("heeft-balk", loopt && balk !== null);
+  if (balk) balk.hidden = !loopt;
+  if (kicker) kicker.hidden = !loopt;
+  if (zin) zin.hidden = !loopt;
+  if (statTegaan) statTegaan.hidden = !loopt;
+
+  if (!loopt || !datum) {
+    // Na de challenge: de koepel telt de druppels die nog te gaan zijn.
+    zetHeroKoepel({
+      boven: t("js.koepelNog"),
+      getal: String(tegaan),
+      onder: t("js.koepelDruppels"),
+      label: tf("js.koepelDruppelsLabel", { n: tegaan }),
+    });
     return;
   }
+
   const datumTekst: string = datum.toLocaleDateString(taal() === "ar" ? "ar" : "nl-NL", {
     day: "numeric",
     month: "long",
   });
-  el.textContent =
+  const volzin: string =
     dagen === 0 ? tf("js.challengeVandaag", { datum: datumTekst })
     : dagen === 1 ? tf("js.challengeNog1Dag", { datum: datumTekst })
     : tf("js.challengeNogDagen", { n: dagen, datum: datumTekst });
-  el.hidden = false;
+  if (zin) zin.textContent = volzin;
+  if (kicker) kicker.textContent = tf("js.kickerChallenge", { datum: datumTekst });
+  if (balkDagen) {
+    balkDagen.textContent =
+      dagen === 0 ? t("js.balkVandaag")
+      : dagen === 1 ? t("js.balkNog1Dag")
+      : tf("js.balkNogDagen", { n: dagen });
+  }
+  zetHeroKoepel(
+    dagen === 0
+      ? { boven: t("js.koepelVandaag"), getal: "1", onder: t("js.koepelLaatsteDag"), label: volzin }
+      : {
+          boven: t("js.koepelNog"),
+          getal: String(dagen),
+          onder: dagen === 1 ? t("js.koepelDag") : t("js.koepelDagen"),
+          label: volzin,
+        },
+  );
+}
+
+/* --- Giften: "er gebeurt elke dag iets" ---
+   De aantallen komen live uit /api/total (alleen online giften). Zolang ze
+   niet bekend zijn blijft het blok verborgen. Is er vandaag nog niets
+   binnengekomen, dan tonen we het totaal en nodigen we uit de eerste te zijn. --- */
+let _giftenTotaal: number | null = null;
+let _giftenVandaag: number | null = null;
+
+export function zetGiften(totaal: number | null, vandaag: number | null): void {
+  _giftenTotaal = totaal;
+  _giftenVandaag = vandaag;
+  renderGiften();
+}
+
+export function renderGiften(): void {
+  const blok: HTMLElement | null = qs("[data-giften]");
+  if (!blok) return;
+  const getal: HTMLElement | null = qs("[data-giften-getal]", blok);
+  const label: HTMLElement | null = qs("[data-giften-label]", blok);
+  const sub: HTMLElement | null = qs("[data-giften-sub]", blok);
+  if (!getal || !label || !sub) return;
+
+  const totaal: number | null = _giftenTotaal;
+  const vandaag: number | null = _giftenVandaag;
+  if (totaal === null || totaal <= 0) {
+    blok.hidden = true;
+    return;
+  }
+  const getalNl = (n: number): string => n.toLocaleString("nl-NL");
+  if (vandaag !== null && vandaag > 0) {
+    getal.textContent = `+${getalNl(vandaag)}`;
+    label.textContent = vandaag === 1 ? t("js.giftVandaag") : t("js.giftenVandaag");
+    sub.textContent = tf("js.giftenTotaal", { n: getalNl(totaal) });
+  } else {
+    getal.textContent = getalNl(totaal);
+    label.textContent = t("js.giftenTotNuToe");
+    sub.textContent = vandaag === 0 ? t("js.eersteVandaag") : "";
+  }
+  blok.classList.toggle("is-vandaag", vandaag !== null && vandaag > 0);
+  blok.hidden = false;
 }
 
 /* --- De 16 golf-mijlpalen --- */

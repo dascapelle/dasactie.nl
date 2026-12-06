@@ -48,8 +48,7 @@ Belangrijkste modules:
 
 - `src/js/logo-paths.ts` — de exacte SVG-paden uit het officiële logo
   (zelfde data als het Remotion-project `das-logo-video`).
-- `src/js/hero-anim.ts` — native SVG-port van de Remotion-logoanimatie
-  (druppels → stijgend water → koepel), incl. rustfase met losse druppels.
+- `src/js/hero-koepel.ts` — de hero-koepel: het logo als afteller (dag- en nachtthema via `public/dagdeel.js`)
 - `src/js/koepel.ts` — de koepel als voortgangsmeter: waterpeil =
   werkelijk percentage, 16 golfmijlpalen, levend wateroppervlak.
 - `src/js/render.ts` — vult alle datagedreven onderdelen uit

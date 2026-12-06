@@ -5,13 +5,16 @@
 // + koepel bij; wordt periodiek herhaald zodat nieuwe donaties vanzelf
 // verschijnen.
 import { campagne } from "../../data/campagne.js";
-import { renderTeller } from "./render.js";
+import { renderTeller, renderChallenge, zetGiften } from "./render.js";
+import { updateHeroKoepel } from "./hero-koepel.js";
 import { updateTellerNaar } from "./motion.js";
 import { updateKoepel } from "./koepel.js";
 
 interface TotaalResponse {
   ok: boolean;
   totalCents?: number;
+  count?: number;
+  todayCount?: number;
 }
 
 export function standCents(stripeCents: number | null): number {
@@ -31,6 +34,11 @@ async function haalStripeTotaal(): Promise<number | null> {
     if (!res.ok) return null;
     const data: TotaalResponse = await res.json();
     if (data && data.ok && typeof data.totalCents === "number" && data.totalCents >= 0) {
+      // Aantallen giften (totaal en vandaag) voor het "er gebeurt iets"-blok in de hero
+      zetGiften(
+        typeof data.count === "number" ? data.count : null,
+        typeof data.todayCount === "number" ? data.todayCount : null,
+      );
       return data.totalCents;
     }
   } catch {
@@ -47,5 +55,7 @@ export async function ververStand(): Promise<void> {
   campagne.opgehaaldCents = nieuw;
   renderTeller(); // pct / druppels / "nog X te gaan" bijwerken
   updateTellerNaar(nieuw); // teller naar het nieuwe bedrag laten lopen
+  renderChallenge(); // hero-koepel: getal en label
+  updateHeroKoepel(); // waterpeil in de hero-koepel
   updateKoepel(); // waterpeil meebewegen
 }

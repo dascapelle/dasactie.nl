@@ -39,7 +39,7 @@ export const campagne = {
 
   // ✏️ De overdrachtsdatum: de dag dat het pand bij de notaris van ons wordt.
   // Schrijf 'm voluit, net als laatsteUpdate: "30 september 2026".
-  // Zolang dit leeg is (""), zegt de site alleen "het aftellen is begonnen".
+  // Zolang dit leeg is (""), zegt de site alleen "nu werken we toe naar de overdracht".
   // Vul je de datum in, dan verschijnt vanzelf "nog X weken tot de overdracht"
   // bij de teller, in het verhaal en in de veelgestelde vragen.
   // Typfout of datum voorbij? De site toont dan gewoon weer de gewone tekst.
@@ -105,10 +105,11 @@ export const campagne = {
         (€ 4.150 → 415000). Vul dit per team HANDMATIG bij; de teamstanden
         lopen niet automatisch mee met de online donaties.
      De doelniveaus heten:
-       Druppel  € 2.500   →   250000
+       Beek     € 2.500   →   250000
        Stroom   € 5.000   →   500000
-       Golf     € 10.000  →  1000000
-       Bron     € 25.000  →  2500000
+       Rivier   € 10.000  →  1000000
+       Bron     € 25.000  →  2500000  (een hele golf)
+     (Niet "Druppel" of "Golf" noemen: die woorden zijn al € 1.000 en € 25.000.)
      Nieuw team erbij? Kopieer een blok { ... }, (komma ertussen!)
      en pas de gegevens aan. Team weghalen: verwijder het hele blok.
      whatsappLink is optioneel: een uitnodigingslink van de

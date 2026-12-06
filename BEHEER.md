@@ -96,7 +96,7 @@ Zoek het blok `teams: [ ... ]`. Elk team ziet er zo uit:
 ```js
 {
   naam: "Team Al-Fajr",
-  doelCents: 1000000,      // Golf — € 10.000
+  doelCents: 1000000,      // Rivier — € 10.000
   opgehaaldCents: 415000,  // € 4.150
   beschrijving: "Acht vrienden die elkaar al kennen sinds de koranschool.",
   whatsappLink: "",

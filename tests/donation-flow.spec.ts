@@ -161,7 +161,7 @@ test.describe("Doneerflow — sad paths", () => {
     const consoleErrors: string[] = [];
     page.on("pageerror", (err) => consoleErrors.push(err.message));
 
-    await page.locator('[data-bedrag-chip][data-euro="10"]').click();
+    await page.locator('[data-bedrag-chip][data-euro="25"]').click();
 
     await expect(page.locator("[data-doneer-status]")).toContainText(
       "Online doneren lukt op dit moment even niet",
@@ -193,7 +193,7 @@ test.describe("Doneerflow — sad paths", () => {
     await page.goto("/");
     await sluitCookiebanner(page);
 
-    const chip = page.locator('[data-bedrag-chip][data-euro="10"]');
+    const chip = page.locator('[data-bedrag-chip][data-euro="25"]');
     await chip.click();
     await expect(page.locator("[data-doneer-status]")).toContainText(
       "Online doneren lukt op dit moment even niet",

@@ -192,13 +192,15 @@ const GOLF_SVG = (vul: string): string => `
 export function plaatsGolfDividers(): void {
   const NAVY: string = "#1f2c54";
   const NAVY_DIEP: string = "#17203d";
-  const ZONLICHT: string = "#fbf4e6"; // moet gelijk zijn aan --c-zonlicht (sectie-voorwie)
+  const AQUA: string = "#e4f4f1"; // moet gelijk zijn aan --c-aqua
   const PAPIER: string = "#f2f1ee"; // moet gelijk zijn aan --c-paper (sectie-uitleg)
   const plekken: Array<[string, string]> = [
     [".hero", PAPIER], // alleen zichtbaar in het nachtthema (scenes.css)
-    [".sectie-koepel", ZONLICHT],
+    [".sectie-doneren", NAVY], // naar het blok voor grotere giften
+    [".sectie-grotegift", AQUA], // naar de stand
+    [".sectie-koepel", PAPIER], // naar Hoe het werkt
     [".sectie-teams", NAVY],
-    [".sectie-betekenis", ZONLICHT],
+    [".sectie-betekenis", AQUA], // naar Deel de druppel
     [".sectie-faq", NAVY_DIEP],
   ];
   for (const [sel, kleur] of plekken) {

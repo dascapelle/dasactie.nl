@@ -25,7 +25,7 @@ test.describe("Geen gelekte geheimen in de client", () => {
     // De doneerknop triggert interactions.ts volledig, inclusief de
     // fetch-aanroep naar /api/create-checkout — ook die responscode moet
     // schoon zijn.
-    await page.locator('[data-bedrag-chip][data-euro="10"]').click();
+    await page.locator('[data-bedrag-chip][data-euro="25"]').click();
 
     expect(geladenBronnen.length, "er zou tenminste HTML/JS geladen moeten zijn om te controleren").toBeGreaterThan(0);
 

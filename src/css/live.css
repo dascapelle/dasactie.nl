@@ -31,6 +31,8 @@ html.heeft-live:not([data-tijd="nacht"]) .site-header { background: var(--c-pape
 .zend { width: min(100% - 2.5rem, 24rem); margin-inline: auto; padding-block: clamp(2rem, 8vh, 5rem); }
 .zend-logo { display: block; width: 3rem; color: var(--c-paper-warm); margin-bottom: var(--sp-lg); }
 .zend-logo svg { width: 100%; height: auto; }
+.zend-logo path { fill: var(--c-paper-warm); }
+.zend-logo .vorm-mint { fill: var(--c-mint); }
 .zend h1 { color: var(--c-paper-warm); font-size: 2.25rem; margin-bottom: var(--sp-lg); }
 .zend label { display: block; margin-bottom: var(--sp-xs); }
 .zend input { width: 100%; padding: 0.7rem 1rem; font: inherit; font-size: 1.75rem; letter-spacing: 0.3em; color: var(--c-navy); background: var(--c-paper-warm); border: 0; border-radius: var(--radius-sm); }

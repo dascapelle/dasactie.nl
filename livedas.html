@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uitzenden · Dar as Sakinah</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <script type="module" src="/src/js/livedas.ts"></script>
+</head>
+<body class="zend-pagina">
+  <main class="zend">
+    <span class="zend-logo" aria-hidden="true" data-logo-mini></span>
+    <h1>Live uitzenden</h1>
+    <form data-pin-form>
+      <label for="pin">Pincode</label>
+      <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required autofocus />
+      <button type="submit" class="btn btn-primary">Open de camera</button>
+      <p class="zend-melding" role="alert" data-pin-melding></p>
+    </form>
+    <ul>
+      <li>Houd je telefoon liggend.</li>
+      <li>Geef toestemming voor camera en microfoon.</li>
+      <li>Laat het scherm aan. Stoppen doe je met de rode hoorn.</li>
+    </ul>
+  </main>
+</body>
+</html>

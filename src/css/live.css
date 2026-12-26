@@ -1,0 +1,42 @@
+/* ===================== LIVESTREAM op de homepage ===================== */
+.live {
+  background: var(--c-navy);
+  color: var(--c-ivoor-licht);
+  padding-block: calc(var(--balk-h, 0px) + 5.25rem) clamp(1.5rem, 4vw, 2.5rem);
+}
+/* Buiten beeld maar wel geladen, zodat hij kan opmerken dat de uitzending begint. */
+.live.is-uit { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; opacity: 0; pointer-events: none; }
+.live h2 { color: var(--c-paper-warm); font-size: var(--t-h3); margin-bottom: var(--sp-md); }
+.live:not(.is-live) .live-kop-aan,
+.live.is-live .live-kop-wacht { display: none; }
+/* Zo breed als kan, maar de video past altijd in één scherm. */
+.live-binnen { width: min(100% - 2.25rem, 1240px, calc((100svh - 13rem) * 16 / 9)); margin-inline: auto; }
+.live-vak { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-sm); background: var(--c-navy-deep) url("/assets/img/gebedszaal-compleet.webp") center / cover no-repeat; }
+.live-vak iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; }
+.live.is-live .live-vak { background-image: none; }
+.live.is-live .live-vak iframe { opacity: 1; }
+.live-geluid { position: absolute; inset-inline-start: var(--sp-md); bottom: var(--sp-md); }
+.live-geluid[hidden] { display: none; }
+html.heeft-live .hero { padding-top: clamp(2.5rem, 6vh, 4rem); }
+/* Overdag heeft de kop donkere letters en staat hij hier op donkerblauw. */
+html.heeft-live:not([data-tijd="nacht"]) .site-header { background: var(--c-paper); }
+@media (max-width: 700px) {
+  .live-binnen { width: 100%; }
+  .live h2 { padding-inline: 1.125rem; }
+  .live-vak { border-radius: 0; }
+}
+
+/* ===================== ZENDPAGINA /livedas ===================== */
+.zend-pagina { background: var(--c-navy); color: var(--c-ivoor-licht); }
+.zend { width: min(100% - 2.5rem, 24rem); margin-inline: auto; padding-block: clamp(2rem, 8vh, 5rem); }
+.zend-logo { display: block; width: 3rem; color: var(--c-paper-warm); margin-bottom: var(--sp-lg); }
+.zend-logo svg { width: 100%; height: auto; }
+.zend-logo path { fill: var(--c-paper-warm); }
+.zend-logo .vorm-mint { fill: var(--c-mint); }
+.zend h1 { color: var(--c-paper-warm); font-size: 2.25rem; margin-bottom: var(--sp-lg); }
+.zend label { display: block; margin-bottom: var(--sp-xs); }
+.zend input { width: 100%; padding: 0.7rem 1rem; font: inherit; font-size: 1.75rem; letter-spacing: 0.3em; color: var(--c-navy); background: var(--c-paper-warm); border: 0; border-radius: var(--radius-sm); }
+.zend input:focus-visible { outline: 3px solid var(--c-mint); outline-offset: 3px; }
+.zend .btn { width: 100%; margin-top: var(--sp-md); justify-content: center; }
+.zend-melding { min-height: 1.6em; margin-top: var(--sp-sm); color: var(--c-ivoor-licht); }
+.zend ul { margin-top: var(--sp-md); padding-inline-start: 1.2em; color: var(--c-ivoor-zacht); }

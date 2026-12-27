@@ -94,7 +94,7 @@ export const campagne = {
 
   // Sociale kanalen (laat een veld leeg "" om dat icoon te verbergen).
   social: {
-    instagram: "https://instagram.com/hettrefpunt.darassakinah",
+    instagram: "https://www.instagram.com/dascapelle/",
     tiktok: "https://www.tiktok.com/@trefpunt.dar.assa",
     facebook: "https://www.facebook.com/profile.php?id=61587113072523",
   },

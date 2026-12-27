@@ -4,7 +4,6 @@
   "buildCommand": "vite build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/present", "destination": "/present.html" },
-    { "source": "/livedas", "destination": "/livedas.html" }
+    { "source": "/present", "destination": "/present.html" }
   ]
 }

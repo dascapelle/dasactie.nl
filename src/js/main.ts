@@ -3,7 +3,6 @@ import "../css/tokens.css";
 import "../css/base.css";
 import "../css/sections.css";
 import "../css/scenes.css";
-import "../css/live.css";
 
 import { renderAlles } from "./render.js";
 import { bouwHeroKoepel } from "./hero-koepel.js";
@@ -29,7 +28,6 @@ import { campagne } from "../../data/campagne.js";
 import { initI18n, zetTaal, taal, t } from "./i18n.js";
 import { inject as injectAnalytics } from "@vercel/analytics";
 import { startCookieToestemming } from "./consent.js";
-import { startLive } from "./live.js";
 import { standCents, ververStand } from "./stand.js";
 
 /* --- Bedankt-bericht na terugkeer uit de betaling --- */
@@ -86,7 +84,6 @@ function init(): void {
   // Hero meteen tonen: de koepel wordt hier gebouwd, renderAlles() vult het getal
   bouwHeroKoepel();
   startHeader();
-  startLive();
   document
     .querySelectorAll(".hero [data-reveal]")
     .forEach((el) => el.classList.add("is-zichtbaar"));
